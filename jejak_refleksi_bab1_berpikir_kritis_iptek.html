@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jejak Belajar | Refleksi Bab 1</title>
+<style>
+:root{--g:#286B53;--d:#194C3C;--c:#F7F8F3;--p:#E5F2E9;--ink:#26382f;--muted:#718078;--line:#e3e9e1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--c);color:var(--ink);font:15px/1.6 Arial,Helvetica,sans-serif}
+header{background:var(--d);color:white;padding:17px 22px}.head{max-width:900px;margin:auto;display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:700;letter-spacing:.7px}
+main{max-width:900px;margin:auto;padding:28px 20px 48px}.tag{display:inline-block;background:var(--p);color:var(--g);font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 11px;border-radius:20px}
+h1,h2{font-family:Georgia,serif;color:var(--d)}h1{font-size:clamp(29px,5vw,42px);line-height:1.15;margin:14px 0 9px}.hero p{max-width:700px;color:#59675f;margin:0}
+.intro,.panel,.statement,.result{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #194c3c0a}
+.intro{padding:19px 21px;margin:20px 0}.intro strong{color:var(--d)}
+.progress{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:0 2px 8px}.track{height:7px;background:#e5ebe5;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:var(--g);transition:.25s}
+.statement{padding:19px 20px;margin:13px 0}.number{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--g)}.statement p{font-weight:700;color:var(--d);margin:6px 0 15px}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.option{border:1.5px solid #dce6dc;background:white;color:var(--d);border-radius:11px;padding:11px 7px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s}.option:hover{border-color:var(--g);background:#f4f8f3}.option.selected{background:var(--p);border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.panel{padding:20px;margin-top:20px}.panel h2{font-size:22px;margin:0 0 8px}.panel p{color:#59675f;margin:0 0 13px;font-size:14px}
+textarea{width:100%;min-height:105px;border:1px solid #dce6dc;border-radius:12px;padding:13px;font:14px/1.5 Arial,sans-serif;resize:vertical;color:var(--ink);background:#fff}textarea:focus{outline:2px solid #a7cbb5;border-color:var(--g)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:14px}.primary{background:var(--g);color:white}.secondary{background:#eef2ed;color:var(--d)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.result{display:none;padding:25px;margin-top:20px}.result.show{display:block}.score{font: bold 46px Georgia,serif;color:var(--g);margin:3px 0}.category{display:inline-block;background:var(--p);color:var(--d);padding:6px 12px;border-radius:20px;font-weight:800;font-size:13px}.result p{color:#59675f}.result h2{margin:8px 0}.summary{background:#f5f8f3;border-radius:13px;padding:15px;margin:15px 0}.summary p{margin:7px 0;font-size:13px}.commit{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:14px}.commit b{color:var(--d)}
+footer{text-align:center;color:#87938a;font-size:11px;padding:20px}
+@media(max-width:600px){main{padding:22px 14px 38px}.head{flex-direction:column}.options{grid-template-columns:repeat(2,1fr)}.actions{flex-direction:column}.actions .btn{width:100%}.statement{padding:17px}}
+</style></head>
+<body>
+<header><div class="head"><span>PENDIDIKAN AGAMA ISLAM DAN BUDI PEKERTI</span><span>KELAS XI · BAB 1</span></div></header>
+<main>
+<section class="hero"><span class="tag">REFLEKSI PEMBELAJARAN</span><h1>Jejak Belajarku: Berpikir Kritis dan Mencintai IPTEK</h1><p>Setelah mempelajari materi, luangkan waktu untuk melihat kembali proses belajarmu. Refleksi ini membantumu mengenali kebiasaan yang sudah terbentuk dan hal-hal yang masih perlu dikembangkan.</p></section>
+<section class="intro"><strong>Petunjuk pengisian</strong><br>Bacalah setiap pernyataan dengan saksama. Pilih jawaban yang paling sesuai dengan kebiasaanmu saat ini. Isilah dengan jujur, bukan dengan memilih jawaban yang menurutmu paling baik. Refleksi ini adalah kesempatan untuk mengenali perkembangan diri.</section>
+<div class="progress"><span id="count">0 dari 7 pernyataan dijawab</span><span id="percent">0% selesai</span></div><div class="track"><div class="fill" id="bar"></div></div>
+<div id="questions"></div>
+<section class="panel"><h2>Komitmen Perkembangan Diriku</h2><p>Tuliskan satu tindakan nyata yang akan kamu lakukan setelah mempelajari materi ini. Buatlah komitmen yang sederhana, jelas, dan dapat kamu praktikkan.</p><textarea id="commitment" placeholder="Contoh: Saya akan membiasakan diri memeriksa sumber informasi sebelum membagikannya dan menggunakan teknologi untuk membantu belajar..."></textarea>
+<div class="actions"><button class="btn primary" id="finishBtn" onclick="finish()" disabled>Lihat hasil refleksi</button></div></section>
+<section class="result" id="result" aria-live="polite"><span class="tag">HASIL REFLEKSI DIRI</span><h2>Perkembangan Belajarku</h2><div class="score" id="score">0%</div><span class="category" id="category"></span><p id="message"></p><div class="summary" id="summary"></div><div class="commit"><b>Komitmen pribadiku</b><p id="commitShown"></p></div><div class="actions"><button class="btn secondary" onclick="copyResult()">Salin hasil refleksi</button><button class="btn primary" onclick="resetAll()">Isi kembali</button></div></section>
+</main><footer>Kenali prosesmu, hargai perkembanganmu, dan terus bertumbuh dalam ilmu.</footer>
+<script>
+const statements=[
+"Ketika menerima informasi dari media sosial atau grup percakapan, saya berusaha memeriksa sumber dan kebenarannya sebelum mempercayai atau membagikannya.",
+"Saya berusaha memahami alasan dan bukti sebelum menyimpulkan sesuatu, bukan hanya mengikuti pendapat orang lain.",
+"Saya bersedia mendengarkan sudut pandang yang berbeda dan mempertimbangkan kembali pendapat saya jika terdapat bukti yang lebih kuat.",
+"Saya memanfaatkan teknologi digital untuk membantu mencari informasi, memahami materi, dan menyelesaikan tugas pembelajaran.",
+"Saya tidak langsung menyalin informasi dari internet atau aplikasi, tetapi berusaha membaca, memahami, dan mengolahnya dengan bahasa sendiri.",
+"Saya memiliki rasa ingin tahu untuk mempelajari perkembangan ilmu pengetahuan dan teknologi serta manfaatnya bagi kehidupan.",
+"Saya berusaha menggunakan ilmu pengetahuan dan teknologi secara bijak, bertanggung jawab, dan untuk hal-hal yang membawa manfaat."
+];
+const choices=[["Selalu",4],["Sering",3],["Kadang-kadang",2],["Belum terbiasa",1]];
+let answers=Array(7).fill(null);
+function render(){const root=document.getElementById('questions');root.innerHTML=statements.map((s,i)=>`<section class="statement"><div class="number">PERNYATAAN ${String(i+1).padStart(2,'0')}</div><p>${s}</p><div class="options">${choices.map(([label,val])=>`<button type="button" class="option ${answers[i]===val?'selected':''}" aria-pressed="${answers[i]===val}" onclick="choose(${i},${val})">${label}</button>`).join('')}</div></section>`).join('');updateProgress()}
+function choose(i,val){answers[i]=val;render()}
+function updateProgress(){let n=answers.filter(v=>v!==null).length;document.getElementById('count').textContent=n+' dari 7 pernyataan dijawab';document.getElementById('percent').textContent=Math.round(n/7*100)+'% selesai';document.getElementById('bar').style.width=(n/7*100)+'%';document.getElementById('finishBtn').disabled=n!==7}
+function finish(){if(answers.some(v=>v===null)){alert('Lengkapi seluruh pernyataan terlebih dahulu.');return}let total=answers.reduce((a,b)=>a+b,0),pct=Math.round(total/28*100),category,message;if(pct>=86){category='Sangat berkembang';message='Kamu telah menunjukkan kebiasaan yang kuat dalam berpikir kritis dan memanfaatkan IPTEK. Pertahankan sikap ingin tahu, terbuka terhadap bukti, dan bertanggung jawab dalam menggunakan teknologi.'}else if(pct>=71){category='Berkembang baik';message='Kebiasaan positifmu mulai terlihat. Terus latih konsistensi dalam memeriksa informasi, mengembangkan pengetahuan, dan menggunakan teknologi secara bijak.'}else if(pct>=56){category='Mulai berkembang';message='Kamu sudah memiliki beberapa kebiasaan baik yang dapat diperkuat. Pilih satu atau dua hal untuk dilatih secara rutin, lalu tingkatkan secara bertahap.'}else{category='Perlu penguatan';message='Ini menjadi titik awal untuk bertumbuh. Tidak perlu berkecil hati. Mulailah dari langkah sederhana, seperti memeriksa sumber informasi dan menggunakan teknologi untuk mendukung proses belajar.'}
+document.getElementById('score').textContent=pct+'%';document.getElementById('category').textContent=category;document.getElementById('message').textContent=message;document.getElementById('summary').innerHTML='<p><b>Skor yang diperoleh:</b> '+total+' dari 28</p>'+statements.map((s,i)=>'<p><b>'+(i+1)+'.</b> '+s+'<br><span style="color:#286B53">Jawaban: '+choices.find(c=>c[1]===answers[i])[0]+'</span></p>').join('');document.getElementById('commitShown').textContent=document.getElementById('commitment').value.trim()||'Belum menuliskan komitmen.';document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'})}
+function copyResult(){let txt='REFLEKSI BAB 1: BERPIKIR KRITIS DAN MENCINTAI IPTEK\nSkor: '+document.getElementById('score').textContent+'\nKategori: '+document.getElementById('category').textContent+'\n'+document.getElementById('message').textContent+'\nKomitmen: '+(document.getElementById('commitment').value.trim()||'Belum ditulis');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>alert('Hasil refleksi berhasil disalin.')).catch(()=>alert(txt))}else{alert(txt)}}
+function resetAll(){answers=Array(7).fill(null);document.getElementById('commitment').value='';document.getElementById('result').classList.remove('show');render();window.scrollTo({top:0,behavior:'smooth'})}
+render();
+</script></body></html>
